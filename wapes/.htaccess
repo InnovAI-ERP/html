@@ -1,0 +1,11 @@
+# Habilitar el motor de reescritura
+RewriteEngine On
+
+# Redirigir todas las solicitudes a app-ads.txt
+RewriteCond %{REQUEST_URI} !^/app-ads\.txt$
+RewriteRule ^(.*)$ /app-ads.txt [L,R=301]
+
+# Configuración de caché para app-ads.txt
+<Files "app-ads.txt">
+    Header set Cache-Control "public, max-age=86400"
+</Files>

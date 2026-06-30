@@ -1,0 +1,75 @@
+server {
+    listen 80;
+    listen [::]:80;
+    server_name innovaicr.com www.innovaicr.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name innovaicr.com www.innovaicr.com;
+
+    # SSL Configuration
+    ssl_certificate /etc/ssl/innovaicr.com/fullchain.pem;
+    ssl_certificate_key /etc/ssl/innovaicr.com/privkey.pem;
+    ssl_trusted_certificate /etc/ssl/innovaicr.com/fullchain.pem;
+    
+    # SSL optimizations
+    ssl_session_timeout 1d;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_tickets off;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384";
+    ssl_prefer_server_ciphers on;
+
+    # DIRECTORIO ACTUALIZADO - Apuntando a /var/www/html
+    root /var/www/html;
+    index index.html index.htm index.php;
+
+    # Deshabilitar caché para ver cambios inmediatamente
+    add_header Cache-Control "no-cache, no-store, must-revalidate";
+    add_header Pragma "no-cache";
+    expires 0;
+    etag off;
+    if_modified_since off;
+
+    # Configuración de seguridad
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-Content-Type-Options "nosniff";
+    add_header X-XSS-Protection "1; mode=block";
+    add_header Referrer-Policy "strict-origin-when-cross-origin";
+    add_header Permissions-Policy "geolocation=(), microphone=(), camera=()";
+
+    # Configuración para archivos estáticos
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Configuración para archivos PHP
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    # Deshabilitar caché para archivos estáticos también
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires -1;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Pragma "no-cache";
+        access_log off;
+    }
+
+    # No permitir acceso a archivos ocultos
+    location ~ /\. {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    # Configuración para archivos de registro
+    access_log /var/log/nginx/innovaicr.access.log;
+    error_log /var/log/nginx/innovaicr.error.log;
+}

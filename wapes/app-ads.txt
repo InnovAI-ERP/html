@@ -1,0 +1,8 @@
+# Google AdMob/AdSense app-ads.txt file
+
+# Contact information
+contact=Admin@innovaicr.com
+contact_company_id=INNOVA & AI GROUP CR, S.R.L.
+
+# Configuración de AdMob/AdSense
+google.com, pub-2097301470102326, DIRECT, f08c47fec0942fa0

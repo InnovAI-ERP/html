@@ -1,0 +1,8 @@
+-e # Google AdMob/AdSense app-ads.txt file
+
+# Contact information
+contact=Admin@innovaicr.com
+contact_company_id=TU_INNOVAI
+
+# Configuración de AdMob/AdSense
+google.com, pub-2097301470102326, DIRECT, f08c47fec0942fa0

@@ -1,0 +1,7 @@
+node_modules/
+vendor/
+tech/
+tech_backup/
+.DS_Store
+*.log
+index.nginx-debian.html

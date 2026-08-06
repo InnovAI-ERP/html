@@ -526,7 +526,25 @@
   }
 
   // ------------------------------------------------------------------
-  // 12. Run All Hooks
+  // 12. Inject Referral Button in Main Nav
+  // ------------------------------------------------------------------
+  function injectReferralButton() {
+    if (document.querySelector('.innovai-referral-btn')) return;
+
+    // Find the nav inside the header
+    const nav = document.querySelector('header nav, [class*="header"] nav');
+    if (!nav) return;
+
+    const btn = document.createElement('a');
+    btn.href = '/referidos.html';
+    btn.className = 'innovai-referral-btn';
+    btn.setAttribute('aria-label', 'Ir al Programa de Referidos');
+    btn.innerHTML = '🤝 Referir';
+    nav.appendChild(btn);
+  }
+
+  // ------------------------------------------------------------------
+  // 13. Run All Hooks
   // ------------------------------------------------------------------
   function run() {
     hideStatsSection();
@@ -544,6 +562,7 @@
     updateSocialLinks();
     updateGnomLinks();
     initWebChat();
+    injectReferralButton();
   }
 
   if (document.readyState === 'loading') {
@@ -570,6 +589,7 @@
       updateSocialLinks();
       updateGnomLinks();
       initWebChat();
+      injectReferralButton();
     }, 250);
   });
 

@@ -830,6 +830,41 @@ h1 {
   }
 }
 
+/* ---------------------------------------------------------------
+   Referral Button — injected into main nav by script.js
+   --------------------------------------------------------------- */
+.innovai-referral-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  padding: 0.45rem 1.1rem !important;
+  background: linear-gradient(135deg, #3556F6 0%, #5b7bff 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(53, 86, 246, 0.25) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  margin-left: 0.5rem !important;
+  white-space: nowrap !important;
+}
 
+.innovai-referral-btn:hover {
+  background: linear-gradient(135deg, #2040d8 0%, #3556F6 100%) !important;
+  box-shadow: 0 8px 24px rgba(53, 86, 246, 0.4) !important;
+  transform: translateY(-2px) !important;
+  color: #ffffff !important;
+}
 
+@media (max-width: 640px) {
+  .innovai-referral-btn {
+    font-size: 0.76rem !important;
+    padding: 0.4rem 0.85rem !important;
+  }
+}
 
